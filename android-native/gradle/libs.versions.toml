@@ -30,7 +30,7 @@ paging = "3.5.3"
 paging-compose = "3.5.3"
 mediarouter = "1.9.1"
 play-cast = "23.0.0"
-google-services = "4.4.2"
+google-services = "4.6.0"
 firebase-bom = "33.9.0"
 
 [libraries]
