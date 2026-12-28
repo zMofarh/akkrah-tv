@@ -128,8 +128,8 @@ let http: CloudHttp = withFallback(defaultHttp);
 /** Remplace le transport (tests) ; le repli d'hôte reste appliqué par-dessus. */
 export function setCloudHttp(h: CloudHttp | null) { http = withFallback(h ?? defaultHttp); }
 
-/** Le cloud n'est proposé que dans l'application de bureau (le Worker n'émet pas d'en-têtes CORS). */
-export const cloudAvailable = () => !!(bridge() as { cloudRequest?: unknown } | undefined)?.cloudRequest;
+/** Cloud worker disabled for Akkrah TV white-label build. */
+export const cloudAvailable = () => false;
 
 const json = (o: unknown) => JSON.stringify(o);
 const HJSON = { "content-type": "application/json", accept: "application/json" };

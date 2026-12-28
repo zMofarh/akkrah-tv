@@ -11,28 +11,28 @@ import { accountServer } from "@/lib/accountServer";
 
 const STR = {
   en: {
-    title: "Subscription", sub: "Your IPTV subscription, as reported by your provider.", iptv: "IPTV subscription", source: "Source",
-    status: "Account status", expires: "Expires", days: "days left", conns: "Connections in use", created: "Created", trial: "Trial account",
+    title: "Subscription", sub: "Your Akkrah TV subscription details.", iptv: "Akkrah TV Subscription", source: "Account",
+    status: "Account status", expires: "Expires", days: "days left", conns: "Active devices", created: "Created", trial: "Trial account",
     yes: "Yes", server: "Server", formats: "Formats", never: "No expiry date", unknown: "Unknown", refresh: "Refresh", loading: "Loading…",
-    offline: "Could not reach the provider. Try again later.", noSource: "No source configured.", m3u: "M3U playlists do not provide subscription details.",
+    offline: "Could not reach Akkrah TV. Try again later.", noSource: "No active account.", m3u: "Subscription details are not available.",
   },
   fr: {
-    title: "Abonnement", sub: "Votre abonnement IPTV, tel que l'indique votre fournisseur.", iptv: "Abonnement IPTV", source: "Source",
-    status: "État du compte", expires: "Expire le", days: "jours restants", conns: "Connexions utilisées", created: "Créé le", trial: "Compte d'essai",
+    title: "Abonnement", sub: "Détails de votre abonnement Akkrah TV.", iptv: "Abonnement Akkrah TV", source: "Compte",
+    status: "État du compte", expires: "Expire le", days: "jours restants", conns: "Appareils actifs", created: "Créé le", trial: "Compte d'essai",
     yes: "Oui", server: "Serveur", formats: "Formats", never: "Pas de date d'expiration", unknown: "Inconnu", refresh: "Actualiser", loading: "Chargement…",
-    offline: "Fournisseur injoignable. Réessayez plus tard.", noSource: "Aucune source configurée.", m3u: "Les listes M3U ne fournissent pas d'informations d'abonnement.",
+    offline: "Impossible de joindre Akkrah TV. Réessayez plus tard.", noSource: "Aucun compte actif.", m3u: "Informations d'abonnement indisponibles.",
   },
   es: {
-    title: "Suscripción", sub: "Tu suscripción IPTV, según tu proveedor.", iptv: "Suscripción IPTV", source: "Fuente",
-    status: "Estado de la cuenta", expires: "Caduca el", days: "días restantes", conns: "Conexiones en uso", created: "Creada el", trial: "Cuenta de prueba",
+    title: "Suscripción", sub: "Detalles de tu suscripción Akkrah TV.", iptv: "Suscripción Akkrah TV", source: "Cuenta",
+    status: "Estado de la cuenta", expires: "Caduca el", days: "días restantes", conns: "Dispositivos activos", created: "Creada el", trial: "Cuenta de prueba",
     yes: "Sí", server: "Servidor", formats: "Formatos", never: "Sin fecha de caducidad", unknown: "Desconocido", refresh: "Actualizar", loading: "Cargando…",
-    offline: "No se pudo contactar con el proveedor. Inténtalo más tarde.", noSource: "No hay ninguna fuente configurada.", m3u: "Las listas M3U no proporcionan datos de suscripción.",
+    offline: "No se pudo conectar con Akkrah TV. Inténtalo más tarde.", noSource: "Sin cuenta activa.", m3u: "Detalles de suscripción no disponibles.",
   },
   ar: {
-    title: "الاشتراك", sub: "اشتراك IPTV الخاص بك كما يُبلغ عنه مزوّدك.", iptv: "اشتراك IPTV", source: "المصدر",
-    status: "حالة الحساب", expires: "ينتهي في", days: "يوم متبقٍ", conns: "الاتصالات المستخدمة", created: "أُنشئ في", trial: "حساب تجريبي",
+    title: "الاشتراك", sub: "تفاصيل اشتراكك في عكره TV.", iptv: "اشتراك عكره TV", source: "الحساب",
+    status: "حالة الحساب", expires: "ينتهي في", days: "يوم متبقٍ", conns: "الأجهزة المستخدمة", created: "أُنشئ في", trial: "حساب تجريبي",
     yes: "نعم", server: "الخادم", formats: "الصيغ", never: "بدون تاريخ انتهاء", unknown: "غير معروف", refresh: "تحديث", loading: "جارٍ التحميل…",
-    offline: "تعذّر الوصول إلى المزوّد. حاول لاحقًا.", noSource: "لا يوجد مصدر.", m3u: "قوائم M3U لا توفّر معلومات الاشتراك.",
+    offline: "تعذّر الوصول إلى خدمة عكره TV. حاول لاحقاً.", noSource: "لا يوجد حساب نشط.", m3u: "بيانات الاشتراك غير متوفرة.",
   },
 };
 export type AccountStr = typeof STR.en;
@@ -90,9 +90,6 @@ export function IptvAccountCard() {
               {source.type !== "stalker" && <AccountRow k={t.conns} v={info ? `${num(info.active_cons) ?? 0} / ${num(info.max_connections) ?? source.maxConnections ?? 1}` : "—"} />}
               {created ? <AccountRow k={t.created} v={fmt(created * 1000)} /> : null}
               {(info as { is_trial?: unknown } | null)?.is_trial === "1" && <AccountRow k={t.trial} v={t.yes} />}
-              {info?.allowed_output_formats?.length ? <AccountRow k={t.formats} v={info.allowed_output_formats.join(", ")} /> : null}
-              {/* Adresse saisie par l'utilisateur, jamais server_info.url du panneau (adresse interne ou autre domaine). */}
-              {accountServer(source) && <AccountRow k={t.server} v={<span className="mono" dir="ltr">{accountServer(source)}</span>} />}
               {failed && <p className="muted">{t.offline}</p>}
               <div className="acc-actions"><button className="btn" disabled={busy} onClick={() => void load()}>{busy ? t.loading : t.refresh}</button></div>
             </>

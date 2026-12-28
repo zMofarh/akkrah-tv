@@ -134,3 +134,183 @@ h1.has-logo, h2.has-logo { display: flex; flex-direction: column; align-items: f
 /* Calendrier TVmaze de la fiche série. */
 .air-line { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 700; color: var(--text-2); }
 .air-line.next { color: var(--accent, var(--text)); }
+
+
+/* ==================== Akkrah TV Netflix-Style Login ==================== */
+.akkrah-login-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: #060b16;
+  overflow: hidden;
+}
+
+.akkrah-login-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 75% 18%, rgba(0, 74, 173, 0.34), transparent 52%),
+    radial-gradient(circle at 20% 85%, rgba(56, 189, 248, 0.12), transparent 50%),
+    linear-gradient(180deg, #060b16 0%, #03060d 100%);
+  pointer-events: none;
+}
+
+.akkrah-login-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  padding: 2.5rem 2.25rem;
+  border-radius: 20px;
+  background: rgba(13, 22, 40, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(16px);
+}
+
+.akkrah-login-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.akkrah-login-logo {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  margin-bottom: 0.75rem;
+}
+
+.akkrah-login-title {
+  margin: 0;
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.akkrah-login-sub {
+  margin: 0.45rem 0 0;
+  font-size: 0.98rem;
+  color: #b8c7e0;
+}
+
+.akkrah-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.akkrah-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.akkrah-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #dce6f5;
+}
+
+.akkrah-pass-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.akkrah-input {
+  width: 100%;
+  height: 54px;
+  padding: 0 1rem;
+  border-radius: 12px;
+  border: 2px solid #1b2d52;
+  background: #071021;
+  color: #ffffff;
+  font-size: 1.05rem;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.akkrah-pass-wrap .akkrah-input {
+  padding-inline-end: 3.2rem;
+}
+
+.akkrah-input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.22);
+}
+
+.akkrah-pass-toggle {
+  position: absolute;
+  inset-inline-end: 0.6rem;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #8fa3c4;
+  cursor: pointer;
+}
+
+.akkrah-pass-toggle:focus-visible {
+  outline: 2px solid #38bdf8;
+  color: #ffffff;
+}
+
+.akkrah-login-error {
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.akkrah-login-btn {
+  margin-top: 0.4rem;
+  height: 54px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #004aad 0%, #003580 100%);
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.akkrah-login-btn:hover:not(:disabled),
+.akkrah-login-btn:focus-visible:not(:disabled) {
+  outline: 3px solid #38bdf8;
+  outline-offset: 2px;
+  transform: scale(1.02);
+  box-shadow: 0 10px 28px rgba(0, 74, 173, 0.45);
+}
+
+.akkrah-login-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.akkrah-login-footer {
+  margin-top: 1.75rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(56, 189, 248, 0.12);
+  text-align: center;
+}
+
+.akkrah-login-hint {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #8fa3c4;
+}

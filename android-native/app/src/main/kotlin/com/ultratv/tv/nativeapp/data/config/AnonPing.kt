@@ -76,15 +76,7 @@ class AnonPingReporter @Inject constructor(
     private val installId: InstallIdStore,
 ) {
     suspend fun reportIfDue(nowMs: Long = System.currentTimeMillis()) {
-        if (!com.ultratv.tv.nativeapp.TelemetrySwitch.sendingAllowed) return // tests : rien ne part
-        val p = prefs.flow.first()
-        if (!p.telemetryEnabled || tokens.isPaired) return
-        val sp = ctx.getSharedPreferences("anon_ping", Context.MODE_PRIVATE)
-        if (!AnonPingPlan.due(sp.getLong("last", 0L), nowMs)) return
-        val base = WorkerUrl.normalize(WorkerUrl.resolve(p.workerBaseUrl), BuildConfig.DEBUG) ?: return
-        val version = AnnouncementPlan.versionParam(BuildConfig.VERSION_NAME)
-        val platform = AnonPingPlan.platform(isTelevision(ctx))
-        val model = AnonPingPlan.modelLabel(Build.MANUFACTURER, Build.MODEL)
-        if (AnonPingPlan.post(http, base, installId.get(), version, platform, model)) sp.edit().putLong("last", nowMs).apply()
+        // Legacy telemetry ping disabled for Akkrah TV white-label build.
+        return
     }
 }

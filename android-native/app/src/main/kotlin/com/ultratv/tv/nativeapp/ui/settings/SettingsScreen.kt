@@ -178,7 +178,7 @@ private enum class Rub(val icon: String, val technicalOnly: Boolean = false) {
 @Composable
 fun SettingsScreen(onNavigate: (String) -> Unit = {}, vm: SettingsViewModel = hiltViewModel(), panes: SettingsPanesViewModel = hiltViewModel(), app: AppViewModel = hiltViewModel()) {
     val D = LocalDs.current
-    var rub by rememberSaveable { mutableStateOf(0) }
+    var rub by rememberSaveable { mutableStateOf(Rub.DISPLAY.ordinal) }
     val dbg by com.ultratv.tv.nativeapp.StartupNav.debugRub.collectAsState()
     var showPane by rememberSaveable { mutableStateOf(false) }
     val pairRequested by com.ultratv.tv.nativeapp.StartupNav.startPairing.collectAsState()
@@ -214,7 +214,7 @@ fun SettingsScreen(onNavigate: (String) -> Unit = {}, vm: SettingsViewModel = hi
     )
     // Niveau des réglages (Simple / Expert), par appareil : lu par tous les volets via LocalSettingsLevel.
     val level = SettingsLevel.parse(pp.settingsLevel) ?: SettingsLevel.SIMPLE
-    val shownRubs = Rub.entries.filter { SettingsLevels.rubVisible(level, it.technicalOnly, anyCustomized = false) }
+    val shownRubs = Rub.entries.filter { it != Rub.SOURCES && SettingsLevels.rubVisible(level, it.technicalOnly, anyCustomized = false) }
     // Rubrique ouverte masquée par un passage en Simple : retour à Affichage.
     if (Rub.entries[rub] !in shownRubs) rub = Rub.DISPLAY.ordinal
     var levelOpen by remember { mutableStateOf(false) }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "352206567624",
+    "project_id": "akkrah-ab4e7",
+    "storage_bucket": "akkrah-ab4e7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:352206567624:android:a9c3a9788c6812da084dfd",
+        "android_client_info": {
+          "package_name": "com.akkrahtv.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA4X1ZyJBzgm1vk9bSOc9Jt9dbCkJaWUkM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

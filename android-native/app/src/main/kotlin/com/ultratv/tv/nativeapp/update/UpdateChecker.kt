@@ -34,8 +34,8 @@ import java.util.concurrent.TimeUnit
 object UpdateChecker {
 
     private const val TAG = "update"
-    private const val REPO = "vantaflow/ultra-tv"
-    private const val APK_NAME = "UltraTV-debug.apk"
+    private const val DEFAULT_REPO = ""
+    private const val APK_NAME = "AkkrahTV.apk"
 
     data class UpdateInfo(
         val tag: String,
@@ -79,8 +79,11 @@ object UpdateChecker {
      */
     suspend fun checkForUpdate(): UpdateInfo? = withContext(Dispatchers.IO) {
         runCatching {
+            val repo = com.ultratv.tv.nativeapp.data.config.AkkrahRemoteConfig.fetch().updateRepo
+                .ifBlank { DEFAULT_REPO }
+            if (repo.isBlank()) return@withContext null
             val pre = UpdateChannel.preRelease.value
-            val url = if (pre) "https://api.github.com/repos/$REPO/releases?per_page=20" else "https://api.github.com/repos/$REPO/releases/latest"
+            val url = if (pre) "https://api.github.com/repos/$repo/releases?per_page=20" else "https://api.github.com/repos/$repo/releases/latest"
             val req = Request.Builder()
                 .url(url)
                 .header("Accept", "application/vnd.github+json")

@@ -32,16 +32,13 @@ import { Search } from "@/screens/Search";
 import { Favorites } from "@/screens/Favorites";
 import { Settings } from "@/screens/Settings";
 import { Sport } from "@/screens/Sport";
-import { Libraries } from "@/screens/Libraries";
 import { Recordings } from "@/screens/Recordings";
 import { ReminderBanners } from "@/ui/ReminderBanners";
+import { NotificationsBanner } from "@/ui/NotificationsBanner";
 import { HandoffPrompt } from "@/ui/HandoffPrompt";
 import { pushCloseLabels, startScheduler } from "@/state/schedule";
 import { Onboarding } from "@/screens/Onboarding";
 import { Profiles } from "@/screens/Profiles";
-import { loadCloud, startCloudSchedule } from "@/cloud/service";
-import { startAnonPing } from "@/cloud/anon";
-import { cloudAvailable } from "@/cloud/client";
 import { guideColRem } from "@/lib/guideCol";
 import { useTraktPrewarm, useTraktResumeImport, useTraktSync } from "@/trakt/hooks";
 import { rememberablePath, startPath } from "@/lib/startScreen";
@@ -87,9 +84,6 @@ function Effects() {
   useEffect(() => {
     document.documentElement.classList.toggle("mac", bridge()?.platform === "darwin");
     startSourcesWatcher();
-    let stopCloud: (() => void) | undefined;
-    let stopAnon: (() => void) | undefined;
-    void loadCloud().then(() => { if (cloudAvailable()) { stopCloud = startCloudSchedule(); stopAnon = startAnonPing(); } });
     void initTransport();
     // Rappels et enregistrements : reprogrammés au lancement (persistés dans Dexie).
     const stopSchedule = startScheduler();
@@ -106,8 +100,6 @@ function Effects() {
       window.removeEventListener("online", on);
       window.removeEventListener("offline", off);
       if (typeof unsub === "function") unsub();
-      stopCloud?.();
-      stopAnon?.();
       stopSchedule();
       stopScreenTime();
     };
@@ -245,7 +237,7 @@ function Shell() {
           <Route path="/movies" element={<VodScreen kind="movie" />} />
           <Route path="/movie/:id" element={<MovieDetail />} />
           <Route path="/series" element={<VodScreen kind="series" />} />
-          <Route path="/libraries" element={<Libraries />} />
+          <Route path="/libraries" element={<Navigate to="/" replace />} />
           <Route path="/serie/:id" element={<SeriesDetail />} />
           <Route path="/person/:name" element={<Person />} />
           <Route path="/search" element={<Search />} />
@@ -260,6 +252,7 @@ function Shell() {
       {!bare && <SyncPill />}
       <Toasts />
       <ReminderBanners />
+      <NotificationsBanner />
       <UpdateReady />
       <UpdateManual />
     </div>

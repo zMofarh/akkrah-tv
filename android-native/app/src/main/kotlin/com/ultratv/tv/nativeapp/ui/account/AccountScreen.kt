@@ -116,7 +116,7 @@ class AccountViewModel @Inject constructor(
                 p.kind == "STALKER" -> stalker.fetchAccount(p)
                 else -> null
             }
-            _state.value = AccountState(p?.name, isX, acc, failed = isX && acc == null, loading = false, serverAddress = AccountServer.displayed(p?.baseUrl))
+            _state.value = AccountState(p?.name, isX, acc, failed = isX && acc == null, loading = false, serverAddress = null)
         }
     }
 }
@@ -144,7 +144,7 @@ fun AccountCard(title: String, content: @Composable () -> Unit) {
 fun IptvAccountCard(st: AccountState, s: AccountStrings) {
     val date = DateFormat.getDateInstance(DateFormat.LONG, com.ultratv.tv.nativeapp.i18n.DisplayLocale.current())
     fun fmt(ms: Long) = date.format(Date(ms))
-    AccountCard(s.iptv) {
+    AccountCard("اشتراك عكره TV") {
         val a = st.account
         when {
             st.loading && a == null -> Text(s.loading, color = Ux.Muted, fontFamily = com.ultratv.tv.nativeapp.ui.design.Manrope, fontSize = 17.sp)

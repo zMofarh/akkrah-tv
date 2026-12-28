@@ -12,9 +12,9 @@
 
   <content src="index.html"/>
   <icon src="icons/app_icon.png"/>
-  <name>Ultra TV</name>
-  <description>Lecteur IPTV gratuit et open source (Xtream Codes, M3U, Stalker), piloté à la télécommande. Ultra TV ne fournit aucun contenu.</description>
-  <author href="https://github.com/vantaflow">vantaflow</author>
+  <name>عكره TV</name>
+  <description>منصة عكره TV للبث المباشر والأفلام والمسلسلات على الشاشات الذكية.</description>
+  <author>Akkrah</author>
   <license href="https://opensource.org/licenses/MIT">MIT</license>
 
   <!-- Réseau : sources IPTV, guide et Worker sur n'importe quel hôte (sans ces deux lignes, toute

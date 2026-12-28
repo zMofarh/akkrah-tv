@@ -3,6 +3,9 @@ package com.ultratv.tv.nativeapp.ui.sync
 import com.ultratv.tv.nativeapp.i18n.locale
 import com.ultratv.tv.nativeapp.ui.common.responsiveWidth
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -74,52 +77,56 @@ fun FirstSyncScreen(ui: FirstSyncUi, onWatchLive: () -> Unit, onRetry: () -> Uni
             Row(verticalAlignment = Alignment.CenterVertically) {
                 LogoMark()
                 Spacer(Modifier.width(16.design))
-                androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) { Row {
-Text("ULTRA ", fontFamily = Sora, fontWeight = FontWeight.Bold, fontSize = 28.spx, letterSpacing = 1.7.sp, color = Ux.Text)
-                Text("TV", fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = 28.spx, letterSpacing = 1.7.sp, color = Ux.Text3)
-}}
+                Text("عكره TV", fontFamily = Sora, fontWeight = FontWeight.Bold, fontSize = 28.spx, color = Ux.Text)
             }
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.widthIn(max = 700.design)) {
-                DIcon(Icons.Monitor, 26.design, Ux.Text2)
+                DIcon(Icons.Monitor, 26.design, Ux.AccentText)
                 Spacer(Modifier.width(14.design))
                 Text(
-                    "${ui.providerName} · ${kindLabel(S.wiz, ui.kind)}", color = Ux.Text2, fontFamily = Manrope, fontWeight = FontWeight.SemiBold,
+                    "عكره TV · تجهيز المكتبة", color = Ux.Text2, fontFamily = Manrope, fontWeight = FontWeight.SemiBold,
                     fontSize = 22.spx, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
             }
         }
 
+        val animatedPct by animateFloatAsState(targetValue = (ui.percent.coerceIn(0, 100) / 100f), animationSpec = tween(350), label = "syncPct")
         val mainCol: @Composable (Modifier) -> Unit = { mainModifier ->
             Column(mainModifier, verticalArrangement = Arrangement.spacedBy(if (touch) 24.dp else 44.design)) {
                 Column(verticalArrangement = Arrangement.spacedBy(18.design)) {
-                    Text(D.firstSync, color = Ux.AccentInk, fontFamily = Manrope, fontWeight = FontWeight.Bold, fontSize = 22.spx, letterSpacing = 3.sp, maxLines = 1)
-                    Text(D.preparing, color = Ux.Text, fontFamily = Sora, fontWeight = FontWeight.Bold, fontSize = if (touch) 30.sp else 72.spx, lineHeight = if (touch) 34.sp else 76.spx, letterSpacing = (-1).spx, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    Text(D.preparingBody, color = Ux.Text2, fontFamily = Manrope, fontSize = if (touch) 15.sp else 30.spx, lineHeight = if (touch) 22.sp else 42.spx, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                    Text("التجهيز الأولي", color = Ux.AccentInk, fontFamily = Manrope, fontWeight = FontWeight.Bold, fontSize = 22.spx, maxLines = 1)
+                    Text("جاري تجهيز مكتبتك...", color = Ux.Text, fontFamily = Sora, fontWeight = FontWeight.Bold, fontSize = if (touch) 30.sp else 64.spx, lineHeight = if (touch) 36.sp else 72.spx, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text("نقوم الآن بتحميل القنوات المباشرة والأفلام والمسلسلات وتنسيقها لك بأعلى جودة", color = Ux.Text2, fontFamily = Manrope, fontSize = if (touch) 15.sp else 28.spx, lineHeight = if (touch) 22.sp else 40.spx, maxLines = 3, overflow = TextOverflow.Ellipsis)
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(14.design)) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
-                        Text("${ui.percent} %", color = Ux.Text, fontFamily = Sora, fontWeight = FontWeight.Bold, fontSize = if (touch) 32.sp else 64.spx, maxLines = 1)
-                        ui.etaSeconds?.let { Text(D.etaAbout.format(etaText(D, it)), color = Ux.Text3, fontFamily = Manrope, fontSize = 24.spx, maxLines = 1) }
+                        Text("${ui.percent} %", color = Ux.Text, fontFamily = Sora, fontWeight = FontWeight.Bold, fontSize = if (touch) 32.sp else 60.spx, maxLines = 1)
+                        ui.etaSeconds?.let { Text("الوقت المتبقي تقريباً: ${etaText(D, it)}", color = Ux.Text3, fontFamily = Manrope, fontSize = 22.spx, maxLines = 1) }
                     }
-                    Box(Modifier.fillMaxWidth().height(14.design).clip(RoundedCornerShape(7.design)).background(Ux.Surface2)) {
-                        Box(Modifier.fillMaxHeight().fillMaxWidth(ui.percent / 100f).clip(RoundedCornerShape(7.design)).background(Ux.Accent))
+                    Box(Modifier.fillMaxWidth().height(16.design).clip(RoundedCornerShape(8.design)).background(Ux.Surface2)) {
+                        Box(
+                            Modifier
+                                .fillMaxHeight()
+                                .fillMaxWidth(animatedPct)
+                                .clip(RoundedCornerShape(8.design))
+                                .background(Brush.horizontalGradient(listOf(Color(0xFF004AAD), Color(0xFF38BDF8)))),
+                        )
                     }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(28.design)) {
                     if (ui.failure != null) {
                         Column(verticalArrangement = Arrangement.spacedBy(14.design)) {
-                            Text(S.sync.messageFor(ui.failure), color = Ux.Err, fontFamily = Manrope, fontSize = 24.spx, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            Text("حدث خطأ أثناء تحميل المكتبة، يرجى المحاولة مرة أخرى", color = Ux.Err, fontFamily = Manrope, fontSize = 24.spx, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             Row(horizontalArrangement = Arrangement.spacedBy(20.design)) {
                                 val r = remember { FocusRequester() }
                                 var f by remember { mutableStateOf(false) }
                                 RequestInitialFocus(r, hasFocus = { f })
-                                PillButton(D.retry, onRetry, bg = Ux.Cta, weight = FontWeight.Bold, modifier = Modifier.focusRequester(r).onFocusChanged { f = it.isFocused })
-                                PillButton(D.openSourceSettings, onFixSource)
+                                PillButton("إعادة المحاولة", onRetry, bg = Ux.Cta, weight = FontWeight.Bold, modifier = Modifier.focusRequester(r).onFocusChanged { f = it.isFocused })
+                                PillButton("تغيير الحساب", onFixSource)
                             }
                         }
                     } else {
                         WatchLiveCta(enabled = ui.liveReady, onClick = onWatchLive)
-                        if (!ui.liveReady) Text(D.availableWhenReady, color = Ux.Text3, fontFamily = Manrope, fontSize = 24.spx, lineHeight = 30.spx, maxLines = 2, modifier = Modifier.widthIn(max = 300.design))
+                        if (!ui.liveReady) Text("متاح فور جاهزية القنوات", color = Ux.Text3, fontFamily = Manrope, fontSize = 24.spx, lineHeight = 30.spx, maxLines = 2, modifier = Modifier.widthIn(max = 320.design))
                     }
                 }
             }
@@ -131,9 +138,9 @@ Text("ULTRA ", fontFamily = Sora, fontWeight = FontWeight.Bold, fontSize = 28.sp
             mainCol(Modifier.responsiveWidth(820)); stepsCol(Modifier.weight(1f))
         }
         Row(Modifier.fillMaxWidth().height(48.design), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(D.nextOpenInstant, color = Ux.Text3, fontFamily = Manrope, fontSize = 24.spx, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+            Text("في المرات القادمة سيفتح التطبيق مباشرة وبشكل فوري", color = Ux.Text3, fontFamily = Manrope, fontSize = 22.spx, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
             Spacer(Modifier.width(24.design))
-            if (!touch) KeyHint("OK", D.hintWatch)
+            if (!touch) KeyHint("OK", "ابدأ المشاهدة")
         }
     }
 }
@@ -168,7 +175,7 @@ private fun WatchLiveCta(enabled: Boolean, onClick: () -> Unit) {
         Row(Modifier.padding(horizontal = 48.design).height(88.design), verticalAlignment = Alignment.CenterVertically) {
             DIcon(Icons.Play, 26.design, ink, fill = true)
             Spacer(Modifier.width(14.design))
-            Text(D.watchLive, color = ink, fontFamily = Manrope, fontWeight = FontWeight.Bold, fontSize = 30.spx, maxLines = 1)
+            Text("شاهد البث المباشر", color = ink, fontFamily = Manrope, fontWeight = FontWeight.Bold, fontSize = 30.spx, maxLines = 1)
         }
     }
 }
@@ -180,17 +187,17 @@ private fun StepCard(step: StepUi, D: DesignStrings) {
     val active = step.state == StepState.ACTIVE
     val error = step.state == StepState.ERROR
     val (label, icon) = when (step.part) {
-        SyncPart.LIVE -> D.stepLive to Icons.Live
-        SyncPart.VOD -> D.stepMovies to Icons.Movies
-        SyncPart.SERIES -> D.stepSeries to Icons.Series
-        SyncPart.EPG -> D.stepGuide to Icons.Guide
+        SyncPart.LIVE -> "القنوات المباشرة" to Icons.Live
+        SyncPart.VOD -> "الأفلام" to Icons.Movies
+        SyncPart.SERIES -> "المسلسلات" to Icons.Series
+        SyncPart.EPG -> "دليل البرامج" to Icons.Guide
     }
     val meta = when {
-        error -> if (step.epgFail != null) com.ultratv.tv.nativeapp.i18n.epgReason(D, step.epgFail) else D.stateFailed
+        error -> "تعذر التحميل"
         active && step.epg != null && step.epg.bytesRead > 0 -> com.ultratv.tv.nativeapp.i18n.epgProgressText(D, step.epg.bytesRead, step.epg.totalBytes, step.epg.programmes)
-        step.state == StepState.WAIT -> D.stateWaiting
+        step.state == StepState.WAIT -> "في الانتظار"
         step.count != null -> countText(D, step.part, nf.format(step.count))
-        done -> if (step.total != null) countText(D, step.part, nf.format(step.total)) else D.stateDone
+        done -> if (step.total != null) countText(D, step.part, nf.format(step.total)) else "مكتمل"
         else -> ""
     }
     val ring = when { active -> Ux.Accent; error -> Color(0xFFFF5A5A); else -> Color.Transparent }

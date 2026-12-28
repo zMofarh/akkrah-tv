@@ -91,7 +91,7 @@ export const PROFILE_COLORS = ["#D91E2B", "#0EA5E9", "#F59E0B", "#7C3AED", "#10B
 const KEY = "ultratv.prefs.v1";
 
 const defaults = (): Prefs => ({
-  theme: "auto", accent: DEFAULT_ACCENT, lang: detectLang(), deviceLang: detectLang(), timeFormat: "auto", activeSourceId: null, searchAll: false, favAll: {},
+  theme: "dark", accent: DEFAULT_ACCENT, lang: "ar", deviceLang: detectLang(), timeFormat: "auto", activeSourceId: null, searchAll: false, favAll: {},
   profiles: [{ id: "main", name: "", color: PROFILE_COLORS[0]! }], profileId: "main", askProfile: false,
   autoPreview: true, autoplayNext: true, preferMp4: true, liveFormat: "m3u8", syncOn: "launch",
   volume: 1, muted: false, fit: "contain", subsSize: "normal", subsStyle: "outline", animations: "auto", liveCat: {}, channelLogos: true, guideCol: "normal",

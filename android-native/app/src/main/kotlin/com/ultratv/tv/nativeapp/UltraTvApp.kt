@@ -199,6 +199,10 @@ class UltraTvApp : Application(), SingletonImageLoader.Factory, Configuration.Pr
 
     override fun onCreate() {
         super.onCreate()
+        startTask("firebase") {
+            com.ultratv.tv.nativeapp.data.config.AkkrahTopicSubscriber.subscribeDefaultTopics()
+            com.ultratv.tv.nativeapp.data.config.AkkrahRemoteConfig.fetch()
+        }
         // Repère de la trace de démarrage : les instants « reçu x@N ms » comptent depuis ici (avant : depuis le premier flux
         // observé, ce qui masquait le temps passé avant la composition).
         com.ultratv.tv.nativeapp.ui.startup.StartupTraceLog.mark("app")

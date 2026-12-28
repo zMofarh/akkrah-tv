@@ -7,33 +7,33 @@
 @import "@fontsource/manrope/700.css";
 @import "@fontsource/manrope/800.css";
 
-/* Jetons du design Ultra TV v2 (maquettes TV adaptées au bureau). Sombre par défaut ; « Automatique » suit le système. */
+/* Akkrah TV Dark Cinematic Design Tokens (#004AAD brand + #060B16 deep midnight) */
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0a0c10;
-  --rail: #0e1117;
-  --surface: #161a22;
-  --surface-2: #1c2029;
-  --surface-3: #2a3140;
-  --tone: #12151c;
-  --line: #1c2029;
-  --text: #f4f5f7;
-  --text-2: #c9cdd6;
-  --text-3: #a9afbc;
-  --text-4: #7b8291;
-  --text-5: #5a6172;
-  --sel-bg: #f4f5f7;
-  --sel-ink: #0a0c10;
-  --sel-sub: #3a4252;
-  --sel-logo: #dce1ea;
-  --accent: #ff3b47;
-  --accent-text: #ff8088;
-  --now-tint: #2a1418;
+  --bg: #060b16;
+  --rail: #091121;
+  --surface: #0d1628;
+  --surface-2: #13203b;
+  --surface-3: #1b2d52;
+  --tone: #0a1324;
+  --line: #172542;
+  --text: #ffffff;
+  --text-2: #b8c7e0;
+  --text-3: #8fa3c4;
+  --text-4: #6f85a8;
+  --text-5: #4f6384;
+  --sel-bg: #ffffff;
+  --sel-ink: #060b16;
+  --sel-sub: #3a4a66;
+  --sel-logo: #dce6f5;
+  --accent: #004aad;
+  --accent-text: #38bdf8;
+  --now-tint: #0d2247;
   --on-accent: #ffffff;
-  --scrim: rgba(10, 12, 16, 0.86);
-  --shadow: 0 20px 48px rgba(0, 0, 0, 0.6);
-  --track: #3a4252;
+  --scrim: rgba(6, 11, 22, 0.88);
+  --shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
+  --track: #26395c;
 }
 
 :root[data-theme="light"] {

@@ -1,0 +1,46 @@
+{
+  "parameters": {
+    "serverUrl": {
+      "defaultValue": {
+        "value": "http://rampro.online:8080"
+      },
+      "description": "Streaming server host URL (changeable anytime without app update)",
+      "valueType": "STRING"
+    },
+    "storeUrl": {
+      "defaultValue": {
+        "value": "https://akkrah.com"
+      },
+      "description": "Akkrah Store URL",
+      "valueType": "STRING"
+    },
+    "whatsappSupport": {
+      "defaultValue": {
+        "value": ""
+      },
+      "description": "+966540220059",
+      "valueType": "STRING"
+    },
+    "announcementText": {
+      "defaultValue": {
+        "value": ""
+      },
+      "description": "Marketing or maintenance banner text shown inside Akkrah TV",
+      "valueType": "STRING"
+    },
+    "announcementActive": {
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "Toggle in-app announcement banner",
+      "valueType": "BOOLEAN"
+    },
+    "updateRepo": {
+      "defaultValue": {
+        "value": "zMofarh/akkrah-tv"
+      },
+      "description": "GitHub repository (owner/repo) for Akkrah TV releases auto-update",
+      "valueType": "STRING"
+    }
+  }
+}

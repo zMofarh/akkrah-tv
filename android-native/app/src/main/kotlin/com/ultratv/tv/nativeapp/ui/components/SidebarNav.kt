@@ -233,11 +233,8 @@ fun SidebarNav(navController: NavController, menu: RailMenuState = remember { Ra
                     LogoMark()
                     if (showLabels) {
                         Spacer(Modifier.width(16.design))
-                        androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
-                            Row(Modifier.graphicsLayer { alpha = labelAlphaState.value }) {
-                            Text("ULTRA ", fontFamily = Sora, fontWeight = FontWeight.Bold, fontSize = 26.spx, letterSpacing = 1.6.sp, color = Ux.Text, maxLines = 1, softWrap = false)
-                            Text("TV", fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = 26.spx, letterSpacing = 1.6.sp, color = Ux.Text3, maxLines = 1, softWrap = false)
-                            }
+                        Row(Modifier.graphicsLayer { alpha = labelAlphaState.value }) {
+                            Text("عكره TV", fontFamily = Sora, fontWeight = FontWeight.Bold, fontSize = 26.spx, color = Ux.Text, maxLines = 1, softWrap = false)
                         }
                     }
                 }

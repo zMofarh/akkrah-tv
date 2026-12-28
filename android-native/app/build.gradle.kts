@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
+    alias(libs.plugins.google.services)
 }
 
 // Single source of truth for the app version: the top-level VERSION file
@@ -83,9 +84,7 @@ android {
     ndkVersion = "27.1.12297006"
 
     defaultConfig {
-        // Different applicationId during development so it can be installed
-        // alongside the existing Capacitor build (com.ultratv.tv).
-        applicationId = "com.ultratv.tv.nativeapp"
+        applicationId = "com.akkrahtv.app"
         // 25 : Fire OS 6 (Fire TV Stick 2e génération / Stick 4K 1re génération = Android 7.1, 32 bits). Plus bas, ces boîtiers
         // refusent l'APK (« problème lors de l'analyse du package »). java.time / Base64 / java.nio.file passent par le
         // désucrage de la bibliothèque standard (coreLibraryDesugaring) ; le reste est protégé par des tests de version.
@@ -145,7 +144,6 @@ android {
 
     buildTypes {
         debug {
-            applicationIdSuffix = ".debug"
             isMinifyEnabled = false
             if (sharedKeystore != null) signingConfig = signingConfigs.getByName("shared")
         }
@@ -241,6 +239,10 @@ ksp {
 }
 
 dependencies {
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.config)
+    implementation(libs.firebase.messaging)
+    implementation(libs.firebase.firestore)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)

@@ -50,10 +50,8 @@ import { UI_SCALES, parseUiScale, uiScaleLabel } from "@/lib/uiScale";
 import { localeOf } from "@/i18n/lang";
 import { ParentalCodeRow, ScreenTimeButton } from "./ScreenTimeEditor";
 
-type Section = "sources" | "cloud" | "display" | "playback" | "sync" | "categories" | "language" | "profiles" | "about";
+type Section = "display" | "playback" | "sync" | "categories" | "language" | "profiles" | "about";
 const SECTIONS: { id: Section; icon: IconName; key: "set.sources" }[] = [
-  { id: "sources", icon: "source", key: "set.sources" },
-  { id: "cloud", icon: "globe", key: "set.sources" },
   { id: "display", icon: "settings", key: "set.sources" },
   { id: "playback", icon: "play", key: "set.sources" },
   { id: "sync", icon: "refresh", key: "set.sources" },
@@ -67,8 +65,8 @@ export function Settings() {
   const t = useT();
   const nav = useNavigate();
   const { section } = useParams();
-  const cur = (SECTIONS.find((s) => s.id === section)?.id ?? "sources") as Section;
-  const label = (id: Section) => t(({ sources: "set.sources", cloud: "set.cloud", display: "set.display", playback: "set.playback", sync: "set.sync", categories: "set.categories", language: "set.language", profiles: "set.profiles", about: "set.about" } as const)[id]);
+  const cur = (SECTIONS.find((s) => s.id === section)?.id ?? "display") as Section;
+  const label = (id: Section) => t(({ display: "set.display", playback: "set.playback", sync: "set.sync", categories: "set.categories", language: "set.language", profiles: "set.profiles", about: "set.about" } as const)[id]);
   const prefs = usePrefs();
   // Résumé sous chaque rubrique : valeur courante quand elle est courte, sinon une phrase d'aide.
   const summary = (id: Section): string => {
@@ -76,8 +74,6 @@ export function Settings() {
       case "display": return t(prefs.theme === "dark" ? "set.themeDark" : prefs.theme === "light" ? "set.themeLight" : "set.themeAuto");
       case "language": return LANGS.find((l) => l.code === prefs.lang)?.label ?? "";
       case "about": return `v${bridge()?.version ?? "web"}`;
-      case "sources": return t("set.sub.sources");
-      case "cloud": return t("set.sub.cloud");
       case "playback": return t("set.sub.playback");
       case "sync": return t("set.sub.sync");
       case "categories": return t("set.sub.categories");
@@ -101,8 +97,6 @@ export function Settings() {
         ))}
       </nav>
       <div className="pane">
-        {cur === "sources" && <SourcesPane />}
-        {cur === "cloud" && <CloudPane />}
         {cur === "display" && <DisplayPane />}
         {cur === "playback" && <PlaybackPane />}
         {cur === "sync" && <SyncPane />}
@@ -342,24 +336,11 @@ function DisplayPane() {
 function PlaybackPane() {
   const t = useT();
   const p = usePrefs();
-  const [proxy, setProxy] = useState("");
-  useEffect(() => { void getProxySetting().then((v) => setProxy(v ?? "")); }, []);
   return (
     <>
       <h2>{t("set.playback")}</h2>
       <Pref label={t("set.autoPreview")} desc={t("set.autoPreviewD")}><Switch on={p.autoPreview} onChange={(v) => p.set({ autoPreview: v })} label={t("set.autoPreview")} /></Pref>
       <Pref label={t("set.autoplayNext")}><Switch on={p.autoplayNext} onChange={(v) => p.set({ autoplayNext: v })} label={t("set.autoplayNext")} /></Pref>
-      <Pref label={t("set.preferMp4")} desc={t("set.preferMp4D")} tier="expert" modified={!p.preferMp4}><Switch on={p.preferMp4} onChange={(v) => p.set({ preferMp4: v })} label={t("set.preferMp4")} /></Pref>
-      <Pref label={t("set.liveFormat")} desc={t("set.liveFormatD")} tier="expert" modified={p.liveFormat !== "m3u8"}>
-        <Seg<"m3u8" | "ts"> label={t("set.liveFormat")} value={p.liveFormat} onChange={(liveFormat) => p.set({ liveFormat })} options={[{ v: "m3u8", label: "HLS" }, { v: "ts", label: "MPEG-TS" }]} />
-      </Pref>
-      {!isElectron() && (
-        <Pref label={t("set.proxy")} desc={t("set.proxyD")}>
-          <input className="input" style={{ width: "22rem" }} value={proxy} placeholder={defaultProxy() ?? "https://…"} onChange={(e) => setProxy(e.target.value)} onBlur={() => void setProxySetting(proxy.trim() || null)} aria-label={t("set.proxy")} />
-        </Pref>
-      )}
-      {isElectron() && levelShows(p.settingsLevel, "expert", p.dns.mode !== "system") && <DnsSettings Pref={Pref} />}
-      <TraktSettings Pref={Pref} />
     </>
   );
 }

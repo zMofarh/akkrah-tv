@@ -89,10 +89,10 @@ object StartupPlan {
 /** Une seule fois par processus : un retour au premier plan (activité recréée) ne rejoue pas l'animation. */
 private object StartupSeen { @Volatile var played = false }
 
-private val STARTUP_BG = Color(0xFF0A0C10)
-private val STARTUP_TILE = Color(0xFF1A1E27)
-private val TRI_DARK = Color(0xFF7A2026)
-private val TRI_BRIGHT = Color(0xFFFF3B47)
+private val STARTUP_BG = Color(0xFF060B16)
+private val STARTUP_TILE = Color(0xFF0D1628)
+private val TRI_DARK = Color(0xFF002B66)
+private val TRI_BRIGHT = Color(0xFF004AAD)
 
 /**
  * Animation d'ouverture, posée au-dessus de l'application. Ne retarde JAMAIS le chargement (l'application se compose et charge

@@ -1,0 +1,81 @@
+name: Akkrah TV Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-web-tv:
+    name: Build Web TV, Tizen & webOS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+      - name: Install & Build Web TV
+        working-directory: web
+        env:
+          VITE_TV: "1"
+        run: |
+          npm ci
+          npm run typecheck
+          npm run build:tv
+      - name: Upload Web TV Dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: akkrah-tv-web-dist
+          path: web/dist
+
+  build-android-tv:
+    name: Build Android TV APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Build Android TV Release APK
+        working-directory: android-native
+        run: ./gradlew assembleStandardRelease --no-daemon
+      - name: Generate version.json
+        run: |
+          VERSION=$(cat VERSION | tr -d '[:space:]')
+          cat <<EOF > version.json
+          {
+            "version": "$VERSION",
+            "tag": "${GITHUB_REF_NAME:-v$VERSION}",
+            "forceUpdate": false
+          }
+          EOF
+      - name: Upload Android TV Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: akkrah-tv-android
+          path: |
+            android-native/app/build/outputs/apk/standard/release/*.apk
+            version.json
+
+  release:
+    name: Publish GitHub Release
+    needs: [build-web-tv, build-android-tv]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            akkrah-tv-android/*.apk
+            akkrah-tv-android/version.json

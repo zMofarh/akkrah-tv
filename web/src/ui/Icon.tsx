@@ -55,14 +55,16 @@ export function Icon({ name, size = 22, stroke = 2, fill = false, className }: {
   );
 }
 
-/** Icône de l'application (maître : ultratv-icon.svg). */
+/** شعار عكره TV */
 export function AppMark({ size = 44, className = "logo" }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 512 512" aria-hidden="true" className={className}>
-      <rect width="512" height="512" rx="116" fill="#0A0A0C" />
-      <rect x="96" y="120" width="320" height="216" rx="40" fill="none" stroke="#F5F5F7" strokeWidth="28" />
-      <path d="M224 188v80l70-40z" fill="#D91E2B" />
-      <path d="M196 392h120" stroke="#F5F5F7" strokeWidth="28" strokeLinecap="round" />
-    </svg>
+    <img
+      src="./logo.webp"
+      width={size}
+      height={size}
+      alt="عكره TV"
+      className={className}
+      style={{ objectFit: "contain" }}
+    />
   );
 }

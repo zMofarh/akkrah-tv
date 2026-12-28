@@ -1,11 +1,11 @@
 {
-  "name": "Ultra TV",
-  "short_name": "Ultra TV",
-  "description": "Ultra TV, lecteur IPTV pour Xtream et M3U",
+  "name": "عكره TV",
+  "short_name": "عكره TV",
+  "description": "منصة عكره TV للبث المباشر والأفلام والمسلسلات",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0A0A0C",
-  "theme_color": "#0A0A0C",
-  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+  "background_color": "#060B16",
+  "theme_color": "#004AAD",
+  "icons": [{ "src": "logo-app.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
 }

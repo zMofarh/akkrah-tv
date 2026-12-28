@@ -24,13 +24,13 @@ data class UxPalette(
 
 val DarkPalette = UxPalette(
     light = false,
-    bg = Color(0xFF0A0C10), rail = Color(0xFF0E1117), card = Color(0xFF161A22), card2 = Color(0xFF12151C),
-    button = Color(0xFF1C2029), tile = Color(0xFF2A3140),
-    text = Color(0xFFF4F5F7), text2 = Color(0xFFC9CDD6), text3 = Color(0xFFA9AFBC), muted = Color(0xFF7B8291),
-    accent = Color(0xFFFF3B47), accentText = Color(0xFFFF8088), nowTint = Color(0xFF2A1418),
-    focusFill = Color(0xFFF4F5F7), focusText = Color(0xFF0A0C10), focusText2 = Color(0xFF3A4252),
-    line = Color(0xFF2A3140), lineKey = Color(0xFF4A5263), muted2 = Color(0xFF5B6375), err = Color(0xFFFF8A8A),
-    scrim = Color(0xB80A0C10),
+    bg = Color(0xFF060B16), rail = Color(0xFF091121), card = Color(0xFF0D1628), card2 = Color(0xFF0A1324),
+    button = Color(0xFF13203B), tile = Color(0xFF1B2D52),
+    text = Color(0xFFFFFFFF), text2 = Color(0xFFB8C7E0), text3 = Color(0xFF8FA3C4), muted = Color(0xFF6F85A8),
+    accent = Color(0xFF004AAD), accentText = Color(0xFF38BDF8), nowTint = Color(0xFF0D2247),
+    focusFill = Color(0xFFFFFFFF), focusText = Color(0xFF060B16), focusText2 = Color(0xFF3A4A66),
+    line = Color(0xFF172542), lineKey = Color(0xFF2B416E), muted2 = Color(0xFF4F6384), err = Color(0xFFFF8A8A),
+    scrim = Color(0xE0060B16),
 )
 
 val LightPalette = UxPalette(
